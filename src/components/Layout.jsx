@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { LayoutDashboard, List, Plus, Settings } from 'lucide-react';
+import { LayoutDashboard, List, Plus, Settings, Bot } from 'lucide-react';
 import Dashboard from './Dashboard';
 import ExpenseList from './ExpenseList';
 import ExpenseForm from './ExpenseForm';
+import AIAssistant from './AIAssistant';
 import { useExpenses } from '../context/ExpenseContext';
 
 const Layout = () => {
@@ -43,6 +44,19 @@ const Layout = () => {
     );
   }
 
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'dashboard':
+        return <Dashboard />;
+      case 'list':
+        return <ExpenseList />;
+      case 'ai':
+        return <AIAssistant />;
+      default:
+        return <Dashboard />;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
       {/* Header */}
@@ -63,7 +77,7 @@ const Layout = () => {
 
       {/* Main Content */}
       <main className="flex-1 max-w-5xl mx-auto w-full p-4 overflow-y-auto">
-        {activeTab === 'dashboard' ? <Dashboard /> : <ExpenseList />}
+        {renderContent()}
       </main>
 
       {/* Bottom Navigation */}
@@ -82,6 +96,13 @@ const Layout = () => {
           >
             <List size={20} />
             <span className="text-xs font-medium">明细</span>
+          </button>
+          <button 
+            onClick={() => setActiveTab('ai')}
+            className={`flex-1 py-3 flex flex-col items-center gap-1 ${activeTab === 'ai' ? 'text-purple-600' : 'text-gray-500 hover:text-gray-700'}`}
+          >
+            <Bot size={20} />
+            <span className="text-xs font-medium">AI助手</span>
           </button>
         </div>
       </nav>
